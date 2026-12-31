@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weathercloud Publisher",
+        "description": "Saving enables uploads to Weathercloud. Last seen pauses uploads after 15 min without a signal.",
+        "data": {
+          "wid": "WID",
+          "key": "Station key",
+          "station_url": "Station link (HTTPS)",
+          "temperature": "Outdoor temperature °C",
+          "humidity": "Outdoor humidity %",
+          "last_seen": "Last seen (timestamp)",
+          "tempin": "Indoor temperature °C",
+          "humin": "Indoor humidity %",
+          "bar": "Pressure hPa",
+          "wspd": "Wind speed m/s",
+          "wdir": "Wind direction °",
+          "rain": "Rain since midnight mm"
+        }
+      },
+      "reconfigure": {
+        "title": "Weathercloud Publisher",
+        "description": "Saving enables uploads to Weathercloud. Last seen pauses uploads after 15 min without a signal. Leave key blank to retain it.",
+        "data": {
+          "wid": "WID",
+          "key": "Station key",
+          "station_url": "Station link (HTTPS)",
+          "temperature": "Outdoor temperature °C",
+          "humidity": "Outdoor humidity %",
+          "last_seen": "Last seen (timestamp)",
+          "tempin": "Indoor temperature °C",
+          "humin": "Indoor humidity %",
+          "bar": "Pressure hPa",
+          "wspd": "Wind speed m/s",
+          "wdir": "Wind direction °",
+          "rain": "Rain since midnight mm"
+        }
+      }
+    },
+    "error": {
+      "empty": "Required",
+      "invalid_url": "Enter a Weathercloud HTTPS URL"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reconfigure_successful": "Settings saved"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Waiting",
+          "invalid": "Check readings, units or timestamp",
+          "sent": "Sent",
+          "bad": "Invalid data",
+          "auth": "Check WID and key",
+          "limit": "Rate limited",
+          "server": "Server error",
+          "connection": "Connection error",
+          "unknown_response": "Unknown response"
+        }
+      },
+      "success": {
+        "name": "Successful uploads"
+      },
+      "failed": {
+        "name": "Failed uploads"
+      },
+      "last_success": {
+        "name": "Last successful upload"
+      }
+    },
+    "button": {
+      "send": {
+        "name": "Send now"
+      }
+    }
+  },
+  "exceptions": {
+    "limit": {
+      "message": "Wait 10 minutes and 5 seconds after the last attempt."
+    }
+  }
+}

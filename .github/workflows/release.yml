@@ -1,0 +1,24 @@
+name: Release 1.1.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['custom_components/weathercloud_publisher/manifest.json']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m unittest discover -s tests
+          python -m compileall -q custom_components
+          test "$(jq -r .version custom_components/weathercloud_publisher/manifest.json)" = 1.1.0
+          zip -qr Weathercloud_Publisher_1.1.0.zip custom_components -x '*__pycache__*'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release create v1.1.0 Weathercloud_Publisher_1.1.0.zip --target "$GITHUB_SHA" --title "Weathercloud Publisher v1.1.0" --notes-file CHANGELOG.md
+          fi

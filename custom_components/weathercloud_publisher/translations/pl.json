@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weathercloud Publisher",
+        "description": "Zapis uruchamia wysyłkę do Weathercloud. Last seen wstrzymuje ją po 15 min bez sygnału.",
+        "data": {
+          "wid": "WID",
+          "key": "Klucz KEY",
+          "station_url": "Link do stacji (HTTPS)",
+          "temperature": "Temperatura zewnętrzna °C",
+          "humidity": "Wilgotność zewnętrzna %",
+          "last_seen": "Ostatni sygnał (timestamp)",
+          "tempin": "Temperatura wewnętrzna °C",
+          "humin": "Wilgotność wewnętrzna %",
+          "bar": "Ciśnienie hPa",
+          "wspd": "Prędkość wiatru m/s",
+          "wdir": "Kierunek wiatru °",
+          "rain": "Opad od północy mm"
+        }
+      },
+      "reconfigure": {
+        "title": "Weathercloud Publisher",
+        "description": "Zapis uruchamia wysyłkę do Weathercloud. Last seen wstrzymuje ją po 15 min bez sygnału. Pusty klucz zachowuje dotychczasowy KEY.",
+        "data": {
+          "wid": "WID",
+          "key": "Klucz KEY",
+          "station_url": "Link do stacji (HTTPS)",
+          "temperature": "Temperatura zewnętrzna °C",
+          "humidity": "Wilgotność zewnętrzna %",
+          "last_seen": "Ostatni sygnał (timestamp)",
+          "tempin": "Temperatura wewnętrzna °C",
+          "humin": "Wilgotność wewnętrzna %",
+          "bar": "Ciśnienie hPa",
+          "wspd": "Prędkość wiatru m/s",
+          "wdir": "Kierunek wiatru °",
+          "rain": "Opad od północy mm"
+        }
+      }
+    },
+    "error": {
+      "empty": "Uzupełnij pole",
+      "invalid_url": "Podaj link HTTPS do Weathercloud"
+    },
+    "abort": {
+      "already_configured": "Stacja już istnieje",
+      "reconfigure_successful": "Zapisano ustawienia"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting": "Oczekiwanie",
+          "invalid": "Sprawdź dane, jednostki lub czas sygnału",
+          "sent": "Wysłano",
+          "bad": "Błędne dane",
+          "auth": "Sprawdź WID i KEY",
+          "limit": "Zbyt częsta wysyłka",
+          "server": "Błąd serwera",
+          "connection": "Błąd połączenia",
+          "unknown_response": "Nieznana odpowiedź"
+        }
+      },
+      "success": {
+        "name": "Udane wysyłki"
+      },
+      "failed": {
+        "name": "Nieudane wysyłki"
+      },
+      "last_success": {
+        "name": "Ostatnia udana wysyłka"
+      }
+    },
+    "button": {
+      "send": {
+        "name": "Wyślij teraz"
+      }
+    }
+  },
+  "exceptions": {
+    "limit": {
+      "message": "Odczekaj 10 minut i 5 sekund od ostatniej próby."
+    }
+  }
+}
